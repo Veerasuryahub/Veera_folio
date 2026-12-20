@@ -17,13 +17,23 @@ import { supabase } from './supabase-client.js';
       toast('Please check your name, email address, and message.', 'error'); return;
     }
     submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const { error } = await supabase.from('contact_messages').insert({ name, email, message });
+      const { error } = await supabase.from('contact_messages').insert({ name, email, message }).abortSignal(controller.signal);
       if (error) throw error;
       toast('Message sent successfully!', 'success'); form.reset();
     } catch (error) {
       console.error('Contact submission failed:', error);
-      toast('Could not send your message right now. Please email me directly.', 'error');
-    } finally { submitBtn.disabled = false; submitBtn.innerHTML = originalButton; }
+      if (error.name === 'AbortError' || error.code === '20') {
+        toast('This is taking longer than expected. Please try again, or email me directly.', 'error');
+      } else {
+        toast('Your message could not be sent. Please check your connection and try again, or email me directly.', 'error');
+      }
+    } finally {
+      window.clearTimeout(timeoutId);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalButton;
+    }
   });
 })();
