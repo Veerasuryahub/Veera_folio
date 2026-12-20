@@ -80,6 +80,52 @@ import { supabase } from './supabase-client.js';
     if(error){notify('Password update failed. Request a new reset email.','error');return;}
     resetForm.reset(); resetPanel.style.display='none'; notify('Password updated successfully.','success');
   });
+  const changePasswordForm = document.getElementById('changePasswordForm');
+  const changePasswordToggle = document.getElementById('togglePasswordForm');
+  const changePasswordStatus = document.getElementById('passwordChangeStatus');
+  changePasswordToggle.addEventListener('click',()=>{
+    const opening=changePasswordForm.style.display==='none';
+    changePasswordForm.style.display=opening?'block':'none';
+    changePasswordToggle.textContent=opening?'Hide':'Change password';
+    changePasswordStatus.textContent='';
+  });
+  document.getElementById('cancelPasswordChange').addEventListener('click',()=>{
+    changePasswordForm.reset();
+    changePasswordForm.style.display='none';
+    changePasswordToggle.textContent='Change password';
+    changePasswordStatus.textContent='';
+  });
+  changePasswordForm.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    const currentPassword=document.getElementById('currentAdminPassword').value;
+    const newPassword=document.getElementById('newAdminPassword').value;
+    const confirmPassword=document.getElementById('confirmAdminPassword').value;
+    const submit=changePasswordForm.querySelector('button[type="submit"]');
+    changePasswordStatus.style.color='var(--error)';
+    if(newPassword.length<12){changePasswordStatus.textContent='Choose a password with at least 12 characters.';return;}
+    if(newPassword!==confirmPassword){changePasswordStatus.textContent='The new passwords do not match.';return;}
+    if(currentPassword===newPassword){changePasswordStatus.textContent='Choose a password different from your current password.';return;}
+    submit.disabled=true; submit.textContent='Updating...';
+    try{
+      const {data,error:authError}=await supabase.auth.getUser();
+      if(authError||!data.user||data.user.email!==ADMIN_EMAIL) throw new Error('Your admin session could not be verified. Sign in again.');
+      const {error:verifyError}=await supabase.auth.signInWithPassword({email:ADMIN_EMAIL,password:currentPassword});
+      if(verifyError) throw new Error('Your current password is incorrect.');
+      const {error:updateError}=await supabase.auth.updateUser({password:newPassword});
+      if(updateError) throw updateError;
+      changePasswordForm.reset();
+      changePasswordForm.style.display='none';
+      changePasswordToggle.textContent='Change password';
+      changePasswordStatus.style.color='var(--success, #16834a)';
+      changePasswordStatus.textContent='Password updated successfully.';
+      notify('Admin password updated successfully.','success');
+    }catch(error){
+      console.error('Admin password change failed:',error);
+      changePasswordStatus.textContent=error.message||'Could not update password. Please try again.';
+    }finally{
+      submit.disabled=false;submit.textContent='Update password';
+    }
+  });
   logoutBtn.addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();notify('Signed out.','success');});
   supabase.auth.onAuthStateChange((event,session)=>{
     if(event==='PASSWORD_RECOVERY'){resetPanel.style.display='block';showLogin();return;}
