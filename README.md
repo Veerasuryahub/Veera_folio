@@ -19,9 +19,9 @@ The portfolio includes professional experience, education, technical skills, sel
 - Project filters for Full Stack, AI & Data, and Web Apps.
 - Accessible navigation, keyboard focus styles and reduced-motion support.
 - SEO metadata, Open Graph/Twitter previews, canonical URL, robots.txt and sitemap.xml.
-- Contact form with client-side validation and a honeypot field.
+- Contact form with client-side validation, a honeypot field and a 15-second request timeout with actionable error feedback.
 - Supabase-backed contact message storage with Row Level Security (RLS).
-- Admin sign-in, private inbox, unread status, message deletion and password reset.
+- Admin sign-in, private inbox, unread status, message deletion, email-based password recovery and in-dashboard password changes.
 - Vercel response security headers and static-asset caching.
 
 ## Technology
