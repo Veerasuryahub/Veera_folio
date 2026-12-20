@@ -23,6 +23,20 @@
 </section>
 <section class="admin-dashboard" id="adminDashboard"><div class="admin-header"><div><h2>Messages</h2><p class="message-count" id="messageCount">Loading...</p></div>
 <div style="display:flex;gap:var(--space-sm);align-items:center;"><a href="/" class="btn btn-outline" style="padding:8px 20px;font-size:0.78rem;">← Portfolio</a><button class="btn-logout" id="logoutBtn">Sign Out</button></div></div>
+<section class="message-card" id="changePasswordPanel" style="margin-bottom:var(--space-lg);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div><h3 style="margin:0;">Account security</h3><p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.82rem;">Change your admin password while signed in.</p></div>
+    <button type="button" class="btn btn-outline" id="togglePasswordForm">Change password</button>
+  </div>
+  <form id="changePasswordForm" style="display:none;margin-top:16px;max-width:460px;">
+    <div class="form-group"><label for="currentAdminPassword">Current password</label><input type="password" id="currentAdminPassword" autocomplete="current-password" minlength="10" required /></div>
+    <div class="form-group"><label for="newAdminPassword">New password</label><input type="password" id="newAdminPassword" autocomplete="new-password" minlength="12" required /></div>
+    <div class="form-group"><label for="confirmAdminPassword">Confirm new password</label><input type="password" id="confirmAdminPassword" autocomplete="new-password" minlength="12" required /></div>
+    <button type="submit" class="btn btn-primary">Update password</button>
+    <button type="button" class="btn btn-outline" id="cancelPasswordChange">Cancel</button>
+    <p id="passwordChangeStatus" role="status" style="font-size:0.82rem;margin-top:10px;"></p>
+  </form>
+</section>
 <div id="messagesContainer"></div><p id="noMessages" style="color:var(--text-muted);text-align:center;display:none;padding:var(--space-xl) 0;">No messages yet. Share your portfolio to start receiving messages!</p>
 </section></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="js/admin.js"></script></body></html>
