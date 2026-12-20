@@ -53,6 +53,56 @@ import { supabase } from './supabase-client.js';
     if(error){notify('Could not delete this message.','error');return;}
     notify('Message deleted.','success'); await loadMessages();
   }
+  document.querySelectorAll('.password-visibility').forEach(toggle=>{
+    toggle.addEventListener('click',()=>{
+      const input=document.getElementById(toggle.dataset.passwordTarget);
+      const visible=input.type==='password';
+      input.type=visible?'text':'password';
+      toggle.setAttribute('aria-pressed',String(visible));
+      toggle.setAttribute('aria-label',visible?'Hide password':'Show password');
+      toggle.innerHTML=visible
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    });
+  });
+  const otpPanel=document.getElementById('otpPanel');
+  const otpForm=document.getElementById('otpForm');
+  const otpStatus=(message)=>loginProblem(message);
+  async function sendAdminOtp(){
+    const email=document.getElementById('adminUsername').value.trim().toLowerCase();
+    loginError.style.display='none';
+    if(email!==ADMIN_EMAIL){otpStatus('Enter your authorized admin email address first.');return;}
+    const buttons=[document.getElementById('sendOtpBtn'),document.getElementById('resendOtpBtn')];
+    buttons.forEach(button=>{if(button)button.disabled=true;});
+    try{
+      const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+      if(error) throw error;
+      otpPanel.style.display='block';
+      notify('A sign-in code was requested. Check your inbox and spam folder.','success');
+      document.getElementById('adminOtp').focus();
+    }catch(error){
+      console.error('Admin OTP request failed:',error);
+      otpStatus('Could not send the sign-in code. Check Supabase email provider, OTP template and rate limits.');
+    }finally{buttons.forEach(button=>{if(button)button.disabled=false;});}
+  }
+  document.getElementById('sendOtpBtn').addEventListener('click',sendAdminOtp);
+  document.getElementById('resendOtpBtn').addEventListener('click',sendAdminOtp);
+  otpForm.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    const email=document.getElementById('adminUsername').value.trim().toLowerCase();
+    const token=document.getElementById('adminOtp').value.trim();
+    if(email!==ADMIN_EMAIL){otpStatus('The admin email address changed. Enter the authorized email and request a new code.');return;}
+    if(!/^[0-9]{6}$/.test(token)){otpStatus('Enter the six-digit code from your email.');return;}
+    const button=otpForm.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Verifying...';
+    try{
+      const {error}=await supabase.auth.verifyOtp({email,token,type:'email'});
+      if(error) throw error;
+      otpForm.reset();otpPanel.style.display='none';
+    }catch(error){
+      console.error('Admin OTP verification failed:',error);
+      otpStatus('The code is invalid or expired. Request a fresh code and try again.');
+    }finally{button.disabled=false;button.textContent='Verify and Sign In';}
+  });
   loginForm.addEventListener('submit',async(event)=>{
     event.preventDefault(); loginError.style.display='none';
     const email=document.getElementById('adminUsername').value.trim().toLowerCase();
