@@ -82,7 +82,8 @@ import { supabase } from './supabase-client.js';
       document.getElementById('adminOtp').focus();
     }catch(error){
       console.error('Admin OTP request failed:',error);
-      otpStatus('Could not send the sign-in code. Check Supabase email provider, OTP template and rate limits.');
+      if(error.code==='over_email_send_rate_limit'||error.status===429){otpStatus('Supabase has temporarily rate-limited email delivery. Please wait before requesting another code; repeated requests will extend the wait.');}
+      else{otpStatus('Could not send the sign-in code. Check Supabase email provider and OTP email template settings.');}
     }finally{buttons.forEach(button=>{if(button)button.disabled=false;});}
   }
   document.getElementById('sendOtpBtn').addEventListener('click',sendAdminOtp);
