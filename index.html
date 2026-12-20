@@ -31,6 +31,9 @@
 
   <link rel="icon" href="assets/vs-logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/style.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Veerasurya A","url":"https://veera-folio.vercel.app/","jobTitle":"Assistant System Engineer Trainee","worksFor":{"@type":"Organization","name":"Tata Consultancy Services"},"address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://github.com/Veerasuryahub","https://www.linkedin.com/in/link2veera/"]}
+  </script>
 </head>
 
 <body>
@@ -51,14 +54,6 @@
       <a href="#skills">Skills</a>
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
-      <a href="admin.html" class="nav-cta">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-          <circle cx="12" cy="7" r="4" />
-        </svg>
-        Admin
-      </a>
     </div>
 
     <!-- Burger menu button -->
@@ -79,15 +74,6 @@
       <a href="#skills" class="mobile-menu__link">Skills</a>
       <a href="#certifications" class="mobile-menu__link">Certifications</a>
       <a href="#contact" class="mobile-menu__link">Contact</a>
-      <div class="mobile-menu__divider"></div>
-      <a href="admin.html" class="mobile-menu__link mobile-menu__admin">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round" width="18" height="18">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-          <circle cx="12" cy="7" r="4" />
-        </svg>
-        Admin Dashboard
-      </a>
     </div>
   </div>
   <div class="mobile-menu__overlay" id="menuOverlay"></div>
@@ -102,8 +88,8 @@
         <div class="hero__content">
           <div class="hero__stats-bar">
             <div class="hero__stat">
-              <span class="hero__stat-number">8+</span>
-              <span class="hero__stat-label">PROJECTS BUILT</span>
+              <span class="hero__stat-number">40+</span>
+              <span class="hero__stat-label">PUBLIC REPOS</span>
             </div>
             <div class="hero__stat">
               <span class="hero__stat-number">2</span>
@@ -155,7 +141,7 @@
           </div>
           <div class="about__stats">
             <div class="stat">
-              <div class="stat__number">3+</div>
+              <div class="stat__number">3</div>
               <div class="stat__label">Internships</div>
             </div>
             <div class="stat">
@@ -163,8 +149,8 @@
               <div class="stat__label">CGPA</div>
             </div>
             <div class="stat">
-              <div class="stat__number">8+</div>
-              <div class="stat__label">Projects</div>
+              <div class="stat__number">40+</div>
+              <div class="stat__label">Public Repos</div>
             </div>
           </div>
         </div>
@@ -175,7 +161,7 @@
             I'm a software professional based in Chennai, India, currently working as an <strong>Assistant System Engineer Trainee at Tata Consultancy Services (TCS)</strong>. I completed my B.E. in Computer Science and Engineering at Government College of Engineering in 2025 (CGPA 8.36).
           </p>
           <p>
-            My background includes full-stack development, Python, Java, SQL, and building practical web applications. At TCS, I am developing my enterprise technology foundation through Java and SQL training and exposure to the Human Capital Management (HCM) domain, including UKG and Workday learning.
+            I came through a Computer Science diploma into a B.E., and built my way into TCS through internships and shipping projects in public — 44 public GitHub repositories so far. My background includes full-stack development, Python, Java, SQL, and building practical web applications. At TCS, I am developing my enterprise technology foundation through Java and SQL training and exposure to the Human Capital Management (HCM) domain, including UKG and Workday learning.
           </p>
           <div class="about__links">
             <a href="https://github.com/Veerasuryahub" target="_blank" rel="noopener" class="btn btn-primary">
@@ -293,7 +279,10 @@
             <span class="skill-tag">Express.js</span>
             <span class="skill-tag">Angular</span>
             <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Selenium</span>
+            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">TensorFlow</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">REST APIs</span>
           </div>
         </div>
         <div class="skill-category reveal">
@@ -304,6 +293,8 @@
             <span class="skill-tag">Postman</span>
             <span class="skill-tag">Figma</span>
             <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">Vercel</span>
+            <span class="skill-tag">Render</span>
           </div>
         </div>
         <div class="skill-category reveal">
@@ -335,6 +326,41 @@
       </div>
 
       <div class="projects__grid">
+        <article class="project-card reveal" data-category="ai-data">
+          <div class="project-card__image"><span class="project-card__image-icon"><svg width="40" height="40"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12s4.477-10 10-10z" />
+                <path d="M12 6v6l4 2" />
+              </svg></span></div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">Baymax HCC - Healthcare Companion</h3>
+            <p class="project-card__desc">Healthcare companion with symptom information, doctor discovery and health tracking — React frontend, Express/MongoDB API and a Flask/TensorFlow symptom model. General information only, not medical advice.</p>
+            <div class="project-card__tech">
+              <span>React</span><span>Express</span><span>MongoDB</span><span>Flask</span><span>TensorFlow</span>
+            </div>
+            <a href="https://github.com/Veerasuryahub/baymax-hcc" target="_blank" rel="noopener" class="project-card__link">View on
+              GitHub →</a>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="web-apps">
+          <div class="project-card__image"><span class="project-card__image-icon">EN</span></div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">SpeakUp-English</h3>
+            <p class="project-card__desc">Mobile-first English practice PWA for IT trainees: 375-question bank with a validator, offline support, Supabase backend, and Vitest + Playwright tests.</p>
+            <div class="project-card__tech"><span>TypeScript</span><span>React</span><span>Supabase</span><span>PWA</span></div>
+            <a href="https://speakup-english.netlify.app" target="_blank" rel="noopener" class="project-card__link">View Demo →</a>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="full-stack">
+          <div class="project-card__image"><span class="project-card__image-icon">FA1</span></div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">FA1 MASTER – TCS ILP Practice Portal</h3>
+            <p class="project-card__desc">A full-stack practice platform for TCS ILP assessments, with coding practice, MCQ modules, timed tests, and performance analytics.</p>
+            <div class="project-card__tech"><span>React 19</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+            <a href="https://github.com/Veerasuryahub/TCS-ILP-FA1-PORTAL" target="_blank" rel="noopener" class="project-card__link">View on GitHub →</a>
+          </div>
+        </article>
         <article class="project-card reveal" data-category="full-stack">
           <div class="project-card__image"><span class="project-card__image-icon"><svg width="40" height="40"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
@@ -345,30 +371,35 @@
           <div class="project-card__body">
             <h3 class="project-card__title">TCS NQT Simulator</h3>
             <p class="project-card__desc">A full-stack testing portal with a built-in code editor (Judge0) and smart analytics for placement preparation.</p>
-            <div class="project-card__tech"><span>MERN Stack</span><span>Judge0</span><span>Redis</span><span>Analytics</span></div>
+            <div class="project-card__tech"><span>MERN Stack</span><span>Judge0</span><span>Analytics</span></div>
             <a href="https://github.com/Veerasuryahub/tcs-nqt-simulator"
               target="_blank" rel="noopener" class="project-card__link">View Code →</a>
           </div>
         </article>
-
+        <article class="project-card reveal" data-category="ai-data">
+          <div class="project-card__image"><span class="project-card__image-icon">AI</span></div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">NextFlow – AI Workflow Builder</h3>
+            <p class="project-card__desc">A visual, node-based builder for AI workflows with text, image, video, and Gemini-powered generation nodes.</p>
+            <div class="project-card__tech"><span>Next.js</span><span>React Flow</span><span>Gemini</span><span>MongoDB</span></div>
+            <a href="https://github.com/Veerasuryahub/NextFlow" target="_blank" rel="noopener" class="project-card__link">View on GitHub →</a>
+          </div>
+        </article>
         <article class="project-card reveal" data-category="ai-data">
           <div class="project-card__image"><span class="project-card__image-icon"><svg width="40" height="40"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round">
-                <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12s4.477-10 10-10z" />
-                <path d="M12 6v6l4 2" />
+                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg></span></div>
           <div class="project-card__body">
-            <h3 class="project-card__title">Baymax HCC - Healthcare Companion</h3>
-            <p class="project-card__desc">Advanced healthcare ecosystem using MERN & AI for disease prediction and real-time health monitoring.</p>
-            <div class="project-card__tech">
-              <span>React</span><span>Firebase</span><span>OpenAI</span><span>TensorFlow</span>
+            <h3 class="project-card__title">AI Job Hunter Agent</h3>
+            <p class="project-card__desc">Automated job scanner built with Python that notifies users of new opportunities via Telegram.</p>
+            <div class="project-card__tech"><span>Python</span><span>Telegram API</span><span>BeautifulSoup</span><span>Automation</span>
             </div>
-            <a href="https://github.com/Veerasuryahub/baymax-hcc" target="_blank" rel="noopener" class="project-card__link">View on
+            <a href="https://github.com/Veerasuryahub/ai-job-hunter" target="_blank" rel="noopener" class="project-card__link">View on
               GitHub →</a>
           </div>
         </article>
-
         <article class="project-card reveal" data-category="ai-data">
           <div class="project-card__image"><span class="project-card__image-icon"><svg width="40" height="40"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
@@ -388,23 +419,6 @@
               class="project-card__link">View on GitHub →</a>
           </div>
         </article>
-
-        <article class="project-card reveal" data-category="ai-data">
-          <div class="project-card__image"><span class="project-card__image-icon"><svg width="40" height="40"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg></span></div>
-          <div class="project-card__body">
-            <h3 class="project-card__title">AI Job Hunter Agent</h3>
-            <p class="project-card__desc">Automated job scanner built with Python that notifies users of new opportunities via Telegram.</p>
-            <div class="project-card__tech"><span>Python</span><span>Telegram API</span><span>BeautifulSoup</span><span>Automation</span>
-            </div>
-            <a href="https://github.com/Veerasuryahub/ai-job-hunter" target="_blank" rel="noopener" class="project-card__link">View on
-              GitHub →</a>
-          </div>
-        </article>
-
         <article class="project-card reveal" data-category="full-stack">
           <div class="project-card__image"><span class="project-card__image-icon"><svg width="40" height="40"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
@@ -414,28 +428,10 @@
               </svg></span></div>
           <div class="project-card__body">
             <h3 class="project-card__title">STAY - Property Management</h3>
-            <p class="project-card__desc">A comprehensive SaaS solution for landlords and tenants to manage properties and payments effectively.</p>
-            <div class="project-card__tech"><span>React</span><span>Firebase</span><span>SaaS</span><span>Fintech</span></div>
+            <p class="project-card__desc">Property and hostel management web app for landlords and tenants: listings, bookings and payment tracking.</p>
+            <div class="project-card__tech"><span>React</span><span>Firebase</span><span>Web App</span></div>
             <a href="https://stay-gamma.vercel.app/" target="_blank" rel="noopener" class="project-card__link">View
               Demo →</a>
-          </div>
-        </article>
-        <article class="project-card reveal" data-category="full-stack">
-          <div class="project-card__image"><span class="project-card__image-icon">FA1</span></div>
-          <div class="project-card__body">
-            <h3 class="project-card__title">FA1 MASTER – TCS ILP Practice Portal</h3>
-            <p class="project-card__desc">A full-stack practice platform for TCS ILP assessments, with coding practice, MCQ modules, timed tests, and performance analytics.</p>
-            <div class="project-card__tech"><span>React 19</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
-            <a href="https://github.com/Veerasuryahub/TCS-ILP-FA1-PORTAL" target="_blank" rel="noopener" class="project-card__link">View on GitHub →</a>
-          </div>
-        </article>
-        <article class="project-card reveal" data-category="ai-data">
-          <div class="project-card__image"><span class="project-card__image-icon">AI</span></div>
-          <div class="project-card__body">
-            <h3 class="project-card__title">NextFlow – AI Workflow Builder</h3>
-            <p class="project-card__desc">A visual, node-based builder for AI workflows with text, image, video, and Gemini-powered generation nodes.</p>
-            <div class="project-card__tech"><span>Next.js</span><span>React Flow</span><span>Gemini</span><span>MongoDB</span></div>
-            <a href="https://github.com/Veerasuryahub/NextFlow" target="_blank" rel="noopener" class="project-card__link">View on GitHub →</a>
           </div>
         </article>
         <article class="project-card reveal" data-category="web-apps">
